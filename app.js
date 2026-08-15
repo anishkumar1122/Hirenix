@@ -28,10 +28,14 @@ async function main() {
     await mongoose.connect("mongodb://127.0.0.1:27017/hirenix");
 }
 
+app.get("/", (req, res) =>{
+    let Jobs = [];
+   res.render("home.ejs", {Jobs});
+})
 
-app.get("/home", async(req, res) =>{
+app.post("/home", async(req, res) =>{
     try{
-        const {role, location = "India"} = req.query;
+        const {role, location = "India"} = req.body;
 
         if(!role) {
             return res.status(404).json({
@@ -39,10 +43,14 @@ app.get("/home", async(req, res) =>{
             })
         }
 
-        const data = joobleService.searchJobs(role, location);
-        res.json(data);
-    } catch(error) {
-        //   console.log(error.message);
+        const Data = await joobleService.searchJobs(role, location);
+        console.log("Length", Data.totalCount);
+        // console.log("Total Count", Data.jobs);
+        res.render("home.ejs", {
+            Jobs : Data.jobs
+        })
+    } 
+    catch(error) {
             res.status(505).json({
                 message : "failed to fetch jobs"
             })
