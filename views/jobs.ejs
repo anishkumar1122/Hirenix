@@ -1,0 +1,18 @@
+<% layout("/layouts/biolerplate") %>
+<div class="jobscontainer">
+    <h3>Jobs</h3>
+<div class="row">
+<% for(let job of jobs) { %>
+  <div class="col-sm-6 mb-3 mb-sm-0">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><%= job.title %></h5>
+        <p class="card-text"><%= job.company_name %></p>
+        <p class="card-text"><%= job.location.name %></p>
+        <p class="card-text"><%= job.updated_at.split("T")[0]%></p>
+        <a href="<%= job.absolute_url%>" class="btn btn-primary">Go somewhere</a>
+      </div>
+    </div>
+  </div>
+<% } %>
+</div>  
