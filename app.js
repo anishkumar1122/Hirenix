@@ -42,7 +42,7 @@ app.get("/home", async(req, res) =>{
         const data = joobleService.searchJobs(role, location);
         res.json(data);
     } catch(error) {
-        console.log(error.message);
+        //   console.log(error.message);
             res.status(505).json({
                 message : "failed to fetch jobs"
             })

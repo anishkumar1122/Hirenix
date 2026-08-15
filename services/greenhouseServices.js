@@ -15,7 +15,6 @@ async function getJobs(boardToken) {
             console.log("error status", error.response.status);
             console.log("error data", error.response.data);
         }
-
         throw error;
     }
 }

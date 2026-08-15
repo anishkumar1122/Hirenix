@@ -15,7 +15,7 @@ const registrationSchema = new mongoose.Schema({
         required : true
     },
     experience : String
-})
+});
 
 const Registration = new mongoose.model("Registration", registrationSchema);
 module.exports = Registration;
