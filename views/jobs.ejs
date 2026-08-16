@@ -1,4 +1,4 @@
-<% layout("/layouts/biolerplate") %>
+<!-- <% layout("/layouts/biolerplate") %>
 <div class="jobscontainer">
     <h3>Jobs</h3>
 <div class="row">
@@ -10,9 +10,339 @@
         <p class="card-text"><%= job.company_name %></p>
         <p class="card-text"><%= job.location.name %></p>
         <p class="card-text"><%= job.updated_at.split("T")[0]%></p>
-        <a href="<%= job.absolute_url%>" class="btn btn-primary">Go somewhere</a>
+        <a href="<%= job.absolute_url%>" class="btn btn-primary" target="_blank">Go somewhere</a>
       </div>
     </div>
   </div>
 <% } %> 
-</div>  
+</div>   -->
+
+
+<% layout("/layouts/biolerplate") %>
+
+<style>
+    /* =========================
+       Jobs Page
+    ========================= */
+
+    .jobs-page {
+        min-height: calc(100vh - 70px);
+        background: #f8fafc;
+        padding: 45px 20px 60px;
+    }
+
+    .jobs-container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    /* =========================
+       Header
+    ========================= */
+
+    .jobs-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 25px;
+    }
+
+    .jobs-header h2 {
+        color: #0b1f3a;
+        font-size: 1.7rem;
+        font-weight: 750;
+        margin: 0;
+    }
+
+    .jobs-header p {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin: 6px 0 0;
+    }
+
+    .jobs-count {
+        background: #eff6ff;
+        color: #2563eb;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+
+    /* =========================
+       Job Card
+    ========================= */
+
+    .job-card {
+        height: 100%;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 13px;
+        transition: all 0.2s ease;
+    }
+
+    .job-card:hover {
+        border-color: #bfdbfe;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+        transform: translateY(-3px);
+    }
+
+    .job-card-body {
+        padding: 23px;
+    }
+
+    /* Job title */
+
+    .job-title {
+        color: #0f172a;
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+
+    /* Company */
+
+    .job-company {
+        color: #2563eb;
+        font-size: 0.93rem;
+        font-weight: 600;
+        margin-bottom: 18px;
+    }
+
+    /* Details */
+
+    .job-detail {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #64748b;
+        font-size: 0.88rem;
+        margin-bottom: 9px;
+    }
+
+    .detail-icon {
+        width: 20px;
+        text-align: center;
+    }
+
+    /* Date */
+
+    .job-date {
+        color: #94a3b8;
+        font-size: 0.8rem;
+        margin-top: 14px;
+    }
+
+    /* Button */
+
+    .job-button {
+        width: 100%;
+        margin-top: 18px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #ffffff;
+        padding: 10px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    .job-button:hover {
+        background: #1d4ed8;
+        color: #ffffff;
+    }
+
+    /* =========================
+       Empty State
+    ========================= */
+
+    .empty-jobs {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        text-align: center;
+        padding: 55px 20px;
+    }
+
+    .empty-jobs h3 {
+        color: #0f172a;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .empty-jobs p {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    /* =========================
+       Mobile
+    ========================= */
+
+    @media (max-width: 768px) {
+
+        .jobs-page {
+            padding: 30px 15px 45px;
+        }
+
+        .jobs-header {
+            align-items: flex-start;
+        }
+
+        .jobs-header h2 {
+            font-size: 1.45rem;
+        }
+
+        .jobs-count {
+            font-size: 0.78rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+
+        .jobs-header {
+            display: block;
+        }
+
+        .jobs-count {
+            display: inline-block;
+            margin-top: 12px;
+        }
+    }
+</style>
+
+
+<div class="jobs-page">
+
+    <div class="jobs-container">
+
+        <!-- =========================
+             Header
+        ========================= -->
+
+        <div class="jobs-header">
+
+            <div>
+                <h2>Job Opportunities</h2>
+
+                <p>
+                    Explore opportunities that match your interests.
+                </p>
+            </div>
+
+            <span class="jobs-count">
+                <%= jobs.length %> jobs
+            </span>
+
+        </div>
+
+
+        <!-- =========================
+             Jobs
+        ========================= -->
+
+        <% if (jobs && jobs.length > 0) { %>
+
+            <div class="row g-4">
+
+                <% for(let job of jobs) { %>
+
+                    <!-- 2 cards per row -->
+                    <div class="col-12 col-md-6">
+
+                        <div class="job-card">
+
+                            <div class="job-card-body">
+
+                                <!-- Title -->
+                                <h5 class="job-title">
+                                    <%= job.title %>
+                                </h5>
+
+
+                                <!-- Company -->
+                                <div class="job-company">
+                                    <%= job.company_name %>
+                                </div>
+
+
+                                <!-- Location -->
+                                <div class="job-detail">
+
+                                    <span class="detail-icon">
+                                        📍
+                                    </span>
+
+                                    <span>
+                                        <%= job.location.name %>
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Updated Date -->
+                                <div class="job-detail">
+
+                                    <span class="detail-icon">
+                                        🗓
+                                    </span>
+
+                                    <span>
+                                        <%= job.updated_at
+                                            ? job.updated_at.split("T")[0]
+                                            : "Recently"
+                                        %>
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Button -->
+                                <a
+                                    href="<%= job.absolute_url %>"
+                                    class="btn job-button"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    View Job
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        <% } else { %>
+
+            <!-- =========================
+                 Empty State
+            ========================= -->
+
+            <div class="empty-jobs">
+
+                <h3>
+                    No jobs available
+                </h3>
+
+                <p>
+                    We couldn't find any jobs at the moment.
+                    Please try again later.
+                </p>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</div>

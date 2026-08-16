@@ -1,4 +1,4 @@
-<% layout("/layouts/biolerplate") %>
+<!-- <% layout("/layouts/biolerplate") %>
 <div class="homecontainer">
     <h2>home page</h2>
     <form method="POST" action="/home">
@@ -18,11 +18,489 @@
                           <p class="card-text"><%= job.type %></p>
                           <p class="card-text"><%= job.location %></p>
                           <p class="card-text"><%= job.updated.split("T")[0]%></p>
-                          <a href="<%= job.link%>" class="btn btn-primary">Go somewhere</a>
+                          <a href="<%= job.link%>" class="btn btn-primary" target="_blank">Go somewhere</a>
                        </div>
                     </div>
                  </div>
             <% } %> 
         </div>
     <% } %>
-<div>
+<div> -->
+
+<% layout("/layouts/biolerplate") %>
+
+<style>
+    /* =========================
+       Home Page
+    ========================= */
+
+    .home-page {
+        min-height: calc(100vh - 70px);
+        background: linear-gradient(135deg, #f8fbff 0%, #eef5ff 100%);
+        padding-bottom: 60px;
+    }
+
+    /* =========================
+       Hero Section
+    ========================= */
+
+    .hero-section {
+        text-align: center;
+        padding: 75px 20px 45px;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background: #e8f1ff;
+        color: #2563eb;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 50px;
+        margin-bottom: 18px;
+    }
+
+    .hero-section h1 {
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        font-weight: 800;
+        color: #0b1f3a;
+        letter-spacing: -1.5px;
+        margin-bottom: 15px;
+    }
+
+    .hero-section h1 span {
+        color: #2563eb;
+    }
+
+    .hero-section p {
+        max-width: 650px;
+        margin: 0 auto 30px;
+        color: #64748b;
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+
+    /* =========================
+       Search Box
+    ========================= */
+
+    .search-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .search-box {
+        background: #ffffff;
+        padding: 10px;
+        border-radius: 14px;
+        box-shadow: 0 10px 35px rgba(30, 64, 175, 0.12);
+        display: flex;
+        gap: 8px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .search-input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        outline: none;
+        padding: 14px 16px;
+        font-size: 0.95rem;
+        color: #0f172a;
+        background: transparent;
+    }
+
+    .search-input::placeholder {
+        color: #94a3b8;
+    }
+
+    .search-button {
+        border: none;
+        background: #2563eb;
+        color: white;
+        padding: 0 28px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    .search-button:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+    }
+
+    /* =========================
+       Quick Info
+    ========================= */
+
+    .quick-info {
+        display: flex;
+        justify-content: center;
+        gap: 35px;
+        margin-top: 28px;
+        flex-wrap: wrap;
+    }
+
+    .quick-item {
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    .quick-item strong {
+        color: #0f172a;
+    }
+
+    /* =========================
+       Results Section
+    ========================= */
+
+    .results-section {
+        max-width: 1100px;
+        margin: 20px auto 0;
+        padding: 0 20px;
+    }
+
+    .results-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .results-header h2 {
+        color: #0b1f3a;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .job-count {
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    /* =========================
+       Job Card
+    ========================= */
+
+    .job-card {
+        height: 100%;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        background: #ffffff;
+        transition: 0.25s ease;
+        overflow: hidden;
+    }
+
+    .job-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+        border-color: #bfdbfe;
+    }
+
+    .job-card .card-body {
+        padding: 22px;
+    }
+
+    .job-title {
+        color: #0f172a;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .company-name {
+        color: #2563eb;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .job-detail {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 7px;
+    }
+
+    .job-date {
+        color: #94a3b8;
+        font-size: 0.82rem;
+    }
+
+    .job-button {
+        width: 100%;
+        margin-top: 15px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    /* =========================
+       Empty State
+    ========================= */
+
+    .empty-state {
+        max-width: 650px;
+        margin: 15px auto 0;
+        text-align: center;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 45px 25px;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    .empty-icon {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 50%;
+        font-size: 1.7rem;
+    }
+
+    .empty-state h3 {
+        color: #0f172a;
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* =========================
+       Mobile
+    ========================= */
+
+    @media (max-width: 768px) {
+
+        .hero-section {
+            padding-top: 50px;
+        }
+
+        .search-box {
+            flex-direction: column;
+            padding: 8px;
+        }
+
+        .search-button {
+            padding: 13px;
+        }
+
+        .quick-info {
+            gap: 15px;
+        }
+
+        .results-header {
+            display: block;
+        }
+
+        .job-count {
+            display: block;
+            margin-top: 7px;
+        }
+    }
+</style>
+
+
+<div class="home-page">
+
+    <!-- =========================
+         Hero Section
+    ========================= -->
+
+    <section class="hero-section">
+
+        <div class="hero-badge">
+            Find your next opportunity
+        </div>
+
+        <h1>
+            Find Jobs That <span>Match You.</span>
+        </h1>
+
+        <p>
+            Search for jobs by role and location. Hirenix helps you discover
+            relevant opportunities from companies you're interested in.
+        </p>
+
+
+        <!-- Search -->
+
+        <div class="search-wrapper">
+
+            <form method="POST" action="/home" class="search-box">
+
+                <input
+                    type="text"
+                    name="role"
+                    class="search-input"
+                    placeholder="Job title, e.g. Software Engineer"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="location"
+                    class="search-input"
+                    placeholder="Location, e.g. Noida"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="search-button">
+                    Search Jobs
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Quick Information -->
+
+        <div class="quick-info">
+
+            <div class="quick-item">
+                <strong>Role</strong> based search
+            </div>
+
+            <div class="quick-item">
+                <strong>Location</strong> based search
+            </div>
+
+            <div class="quick-item">
+                <strong>Relevant</strong> opportunities
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         Job Results
+    ========================= -->
+
+    <% if (Jobs?.length > 0) { %>
+
+        <section class="results-section">
+
+            <div class="results-header">
+
+                <h2>
+                    Job Opportunities
+                </h2>
+
+                <span class="job-count">
+                    <%= Jobs.length %> jobs found
+                </span>
+
+            </div>
+
+
+            <!--
+                col-md-6 means:
+                Desktop/tablet = 2 cards per row
+                Mobile = 1 card per row
+            -->
+
+            <div class="row g-4">
+
+                <% for(let job of Jobs) { %>
+
+                    <div class="col-12 col-md-6">
+
+                        <div class="job-card">
+
+                            <div class="card-body">
+
+                                <h5 class="job-title">
+                                    <%= job.title %>
+                                </h5>
+
+                                <div class="company-name">
+                                    <%= job.company %>
+                                </div>
+
+                                <div class="job-detail">
+                                    📍 <%= job.location %>
+                                </div>
+
+                                <div class="job-detail">
+                                    💼 <%= job.type %>
+                                </div>
+
+                                <div class="job-date">
+
+                                    Posted:
+
+                                    <%= job.updated
+                                        ? job.updated.split("T")[0]
+                                        : "Recently"
+                                    %>
+
+                                </div>
+
+                                <a
+                                    href="<%= job.link %>"
+                                    class="btn btn-primary job-button"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    View Job
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+
+    <% } else { %>
+
+
+        <!-- =========================
+             Empty State
+        ========================= -->
+
+        <section class="results-section">
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🔎
+                </div>
+
+                <h3>
+                    Ready to find your next job?
+                </h3>
+
+                <p>
+                    Enter a job role and location above to discover
+                    relevant opportunities. Your search results will
+                    appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+    <% } %>
+
+</div>

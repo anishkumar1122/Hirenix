@@ -1,4 +1,4 @@
-<% layout("/layouts/biolerplate") %>
+<!-- <% layout("/layouts/biolerplate") %>
 
 <div class="registrationContainer">
    <h2>Details</h2> 
@@ -28,4 +28,303 @@
    </form>
    
 </div>
+ -->
 
+ <% layout("/layouts/biolerplate") %>
+
+<style>
+    .registration-page {
+        min-height: calc(100vh - 70px);
+        background: #f8fafc;
+        display: flex;
+        align-items: center;
+        padding: 50px 20px;
+    }
+
+    .registration-wrapper {
+        width: 100%;
+        max-width: 950px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 12px 35px rgba(15, 23, 42, 0.07);
+    }
+
+    /* Left Section */
+    .registration-info {
+        background: #0b1f3a;
+        color: white;
+        padding: 45px 38px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .registration-info .logo {
+        font-size: 1.7rem;
+        font-weight: 800;
+        margin-bottom: 55px;
+    }
+
+    .registration-info .logo span {
+        color: #60a5fa;
+    }
+
+    .registration-info h1 {
+        font-size: 2rem;
+        line-height: 1.25;
+        font-weight: 750;
+        margin-bottom: 18px;
+    }
+
+    .registration-info h1 span {
+        color: #60a5fa;
+    }
+
+    .registration-info p {
+        color: #cbd5e1;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 30px;
+    }
+
+    .info-points {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .info-points li {
+        color: #dbeafe;
+        font-size: 0.9rem;
+        margin-bottom: 13px;
+    }
+
+    .info-points li::before {
+        content: "✓";
+        color: #60a5fa;
+        font-weight: 700;
+        margin-right: 10px;
+    }
+
+    /* Right Section */
+    .registration-form {
+        padding: 45px 45px;
+    }
+
+    .form-header {
+        margin-bottom: 28px;
+    }
+
+    .form-header h2 {
+        color: #0f172a;
+        font-size: 1.55rem;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .form-header p {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    .form-label {
+        color: #334155;
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .form-control {
+        height: 45px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 0 13px;
+        font-size: 0.9rem;
+        color: #0f172a;
+    }
+
+    .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-control::placeholder {
+        color: #94a3b8;
+    }
+
+    .submit-btn {
+        width: 100%;
+        height: 45px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 0.92rem;
+        font-weight: 600;
+        margin-top: 8px;
+        transition: 0.2s ease;
+    }
+
+    .submit-btn:hover {
+        background: #1d4ed8;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+
+        .registration-page {
+            padding: 30px 15px;
+        }
+
+        .registration-wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .registration-info {
+            padding: 30px;
+        }
+
+        .registration-info .logo {
+            margin-bottom: 25px;
+        }
+
+        .registration-info h1 {
+            font-size: 1.6rem;
+        }
+
+        .registration-form {
+            padding: 30px 25px;
+        }
+    }
+</style>
+
+
+<div class="registration-page">
+
+    <div class="registration-wrapper">
+
+        <!-- Left Information -->
+        <div class="registration-info">
+
+            <div class="logo">
+                Hir<span>enix</span>
+            </div>
+
+            <h1>
+                Find opportunities that
+                <span>match your goals.</span>
+            </h1>
+
+            <p>
+                Tell us what you're looking for and Hirenix will
+                help you find relevant openings from your preferred
+                companies.
+            </p>
+
+            <ul class="info-points">
+                <li>Search jobs by company</li>
+                <li>Match positions you're interested in</li>
+                <li>Discover relevant opportunities</li>
+            </ul>
+
+        </div>
+
+
+        <!-- Form -->
+        <div class="registration-form">
+
+            <div class="form-header">
+                <h2>Job Preferences</h2>
+                <p>
+                    Enter your preferred job details below.
+                </p>
+            </div>
+
+
+            <form method="POST" action="/users/registration">
+
+                <!-- Company -->
+                <div class="mb-3">
+                    <label for="company" class="form-label">
+                        Company
+                    </label>
+
+                    <input
+                        type="text"
+                        name="company"
+                        id="company"
+                        class="form-control"
+                        placeholder="e.g. Microsoft"
+                        required
+                    >
+                </div>
+
+
+                <!-- Position -->
+                <div class="mb-3">
+                    <label for="position" class="form-label">
+                        Position
+                    </label>
+
+                    <input
+                        type="text"
+                        name="position"
+                        id="position"
+                        class="form-control"
+                        placeholder="e.g. Software Engineer"
+                        required
+                    >
+                </div>
+
+
+                <!-- Job Type -->
+                <div class="mb-3">
+                    <label for="jobtype" class="form-label">
+                        Job Type
+                    </label>
+
+                    <input
+                        type="text"
+                        name="jobtype"
+                        id="jobtype"
+                        class="form-control"
+                        placeholder="e.g. Full-time / Internship"
+                        required
+                    >
+                </div>
+
+
+                <!-- Experience -->
+                <div class="mb-3">
+                    <label for="experience" class="form-label">
+                        Experience
+                    </label>
+
+                    <input
+                        type="text"
+                        name="experience"
+                        id="experience"
+                        class="form-control"
+                        placeholder="e.g. 0-2 years"
+                        required
+                    >
+                </div>
+
+
+                <button type="submit" class="submit-btn">
+                    Find Matching Jobs
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

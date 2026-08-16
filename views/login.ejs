@@ -1,4 +1,4 @@
-<% layout("/layouts/biolerplate") %>
+<!-- <% layout("/layouts/biolerplate") %>
 <div>
     <form method="POST" action="/login">
         <div class="mb-3">
@@ -29,4 +29,343 @@
         </div>
         <button type="submit" class="btn btn-primary">Submit</button>
     </form>
+</div> -->
+
+<% layout("/layouts/biolerplate") %>
+
+<style>
+    /* =========================
+       Hirenix Signup Page
+    ========================= */
+
+    .signup-page {
+        min-height: calc(100vh - 70px);
+        background: #f1f5f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px 20px;
+    }
+
+    .signup-card {
+        width: 100%;
+        max-width: 440px;
+        background: #ffffff;
+        border-radius: 14px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+        padding: 34px;
+    }
+
+    /* Brand */
+
+    .signup-brand {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .signup-brand h1 {
+        margin: 0;
+        color: #0b1f3a;
+        font-size: 1.65rem;
+        font-weight: 800;
+        letter-spacing: -0.7px;
+    }
+
+    .signup-brand h1 span {
+        color: #2563eb;
+    }
+
+    .signup-brand p {
+        margin: 7px 0 0;
+        color: #64748b;
+        font-size: 0.88rem;
+    }
+
+    /* Heading */
+
+    .signup-heading {
+        margin-bottom: 22px;
+    }
+
+    .signup-heading h2 {
+        margin: 0 0 6px;
+        color: #0f172a;
+        font-size: 1.35rem;
+        font-weight: 700;
+    }
+
+    .signup-heading p {
+        margin: 0;
+        color: #64748b;
+        font-size: 0.85rem;
+    }
+
+    /* Labels */
+
+    .form-label {
+        color: #334155;
+        font-size: 0.84rem;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    /* Inputs */
+
+    .form-control,
+    .form-select {
+        height: 44px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        color: #0f172a;
+        font-size: 0.88rem;
+        padding: 0 12px;
+        background-color: #ffffff;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control::placeholder {
+        color: #94a3b8;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Email helper */
+
+    .email-help {
+        color: #94a3b8;
+        font-size: 0.76rem;
+        margin-top: 6px;
+    }
+
+    /* Submit */
+
+    .signup-button {
+        width: 100%;
+        height: 44px;
+        margin-top: 8px;
+        border: none;
+        border-radius: 7px;
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .signup-button:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+    }
+
+    /* Login */
+
+    .login-text {
+        text-align: center;
+        margin: 20px 0 0;
+        color: #64748b;
+        font-size: 0.83rem;
+    }
+
+    .login-text a {
+        color: #2563eb;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .login-text a:hover {
+        text-decoration: underline;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 576px) {
+
+        .signup-page {
+            padding: 30px 15px;
+            align-items: flex-start;
+        }
+
+        .signup-card {
+            padding: 28px 22px;
+        }
+    }
+</style>
+
+
+<div class="signup-page">
+
+    <div class="signup-card">
+
+        <!-- Hirenix Brand -->
+        <div class="signup-brand">
+
+            <h1>
+                Hir<span>enix</span>
+            </h1>
+
+            <p>
+                Your gateway to better opportunities
+            </p>
+
+        </div>
+
+
+        <!-- Heading -->
+        <div class="signup-heading">
+
+            <h2>Create your account</h2>
+
+            <p>
+                Get started with Hirenix in a few simple steps.
+            </p>
+
+        </div>
+
+
+        <!-- Signup Form -->
+        <form method="POST" action="/signup">
+
+            <!-- Name -->
+            <div class="mb-3">
+
+                <label for="name" class="form-label">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="name"
+                    name="name"
+                    placeholder="e.g. John Carter"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Contact -->
+            <div class="mb-3">
+
+                <label for="contact_no" class="form-label">
+                    Contact Number
+                </label>
+
+                <input
+                    type="tel"
+                    class="form-control"
+                    id="contact_no"
+                    name="contact_no"
+                    placeholder="e.g. 9876543210"
+                    maxlength="10"
+                    pattern="[0-9]{10}"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Gender -->
+            <div class="mb-3">
+
+                <label for="gender" class="form-label">
+                    Gender
+                </label>
+
+                <select
+                    class="form-select"
+                    id="gender"
+                    name="gender"
+                    required
+                >
+
+                    <option value="" selected disabled>
+                        Select your gender
+                    </option>
+
+                    <option value="male">
+                        Male
+                    </option>
+
+                    <option value="female">
+                        Female
+                    </option>
+
+                    <option value="not_disclose">
+                        Prefer not to disclose
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Email -->
+            <div class="mb-3">
+
+                <label for="email" class="form-label">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    name="email"
+                    placeholder="e.g. john.carter@outlook.com"
+                    required
+                >
+
+                <div class="email-help">
+                    We'll use this email for important job notifications.
+                </div>
+
+            </div>
+
+
+            <!-- Password -->
+            <div class="mb-3">
+
+                <label for="password" class="form-label">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    class="form-control"
+                    id="password"
+                    name="password"
+                    placeholder="Create a strong password"
+                    minlength="8"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Submit -->
+            <button
+                type="submit"
+                class="signup-button">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+
+        <!-- Login -->
+        <p class="login-text">
+            Already have an account?
+            <a href="/login">Log in</a>
+        </p>
+
+    </div>
+
 </div>

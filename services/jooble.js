@@ -8,9 +8,6 @@ async function searchJobs(keyword, location) {
         const response = await axios.post(url, {
             keywords: keyword,
             location: location,
-            radius: 40,
-            page: 1,
-            ResultOnPage: 20
         });
 
         // console.log("STATUS", response.status);

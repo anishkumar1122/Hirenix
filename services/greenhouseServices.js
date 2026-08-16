@@ -3,7 +3,7 @@ const axios = require("axios");
 async function getJobs(boardToken) {
     try{
         const url = `https://boards-api.greenhouse.io/v1/boards/${boardToken}/jobs?content=true`;
-        console.log("URL", url);
+        // console.log("URL", url);
 
         const response = await axios.get(url);
         return response.data.jobs;
