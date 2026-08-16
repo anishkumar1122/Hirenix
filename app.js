@@ -9,6 +9,7 @@ const ejs = require("ejs");
 const ejsMate = require("ejs-mate");
 const greenhouseService = require("./services/greenhouseServices.js");
 const joobleService = require("./services/jooble.js");
+const User = require("./models/user.js");
 
 
 app.use(express.json()); //json data parse from client side to server side
@@ -83,7 +84,7 @@ app.get("/:boardToken/jobs", async (req, res) => {
     try {
         const { boardToken } = req.params;
         const jobs = await greenhouseService.getJobs(boardToken);
-        console.log(jobs);
+        // console.log(jobs);
         res.status(200).render("jobs.ejs", {jobs});
     }
     catch (error) {
@@ -94,6 +95,24 @@ app.get("/:boardToken/jobs", async (req, res) => {
         });
     }
 });
+
+//Login
+app.get("/login", (req, res) =>{
+    res.render("login.ejs");
+});
+
+app.post("/login", async(req, res) =>{
+    let{name, email, contact_no, gender} = req.body;
+    let userData = new User({
+        name,
+        email, 
+        contact_no,
+        gender
+    });
+
+    await userData.save();
+    res.redirect("/");
+})
 
 
 

@@ -2,7 +2,6 @@
 /* Navbar */
 .navbar {
     background-color: #0d47a1 !important;
-    
 }
 
 /* Brand and navigation links */
@@ -36,23 +35,48 @@
 }
 </style>
 
-<nav class="navbar navbar-expand-lg bg-body-tertiary  sticky-top">
+<nav class="navbar navbar-expand-lg sticky-top">
   <div class="container-fluid">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarTogglerDemo01"
+      aria-controls="navbarTogglerDemo01"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+
+      <!-- Left side -->
       <a class="navbar-brand" href="/">Jobs</a>
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" href="/users/registration">
+            Add Company
+          </a>
+        </li>
 
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="/users/registration">Add Company</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/users/applied">Applied</a>
+          <a class="nav-link" href="/users/applied">
+            Applied
+          </a>
         </li>
       </ul>
+
+      <!-- Right side -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="/login">Login</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/signup">Signup</a>
+        </li>
+      </ul>
+
     </div>
   </div>
 </nav>
