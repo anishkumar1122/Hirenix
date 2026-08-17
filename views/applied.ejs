@@ -1,5 +1,340 @@
 <% layout("/layouts/biolerplate") %>
-<div>
-    <h3>History : </h3>
-    
+
+<style>
+    .history-page {
+        max-width: 1050px;
+        margin: 45px auto;
+        padding: 0 20px;
+    }
+
+    /* Header */
+    .history-heading {
+        margin-bottom: 30px;
+    }
+
+    .history-heading h2 {
+        color: #0d47a1;
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .history-heading p {
+        color: #6b7280;
+        margin: 0;
+        font-size: 15px;
+    }
+
+    /* Main card */
+    .history-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .history-item {
+        position: relative;
+        display: grid;
+        grid-template-columns: 65px 1.5fr 1.2fr 160px;
+        align-items: center;
+        gap: 20px;
+
+        background: #ffffff;
+        border: 1px solid #e5eaf2;
+        border-radius: 14px;
+        padding: 20px 24px;
+
+        box-shadow: 0 3px 12px rgba(13, 71, 161, 0.06);
+
+        transition: all 0.25s ease;
+    }
+
+    .history-item:hover {
+        transform: translateY(-3px);
+        border-color: #b8cff2;
+        box-shadow: 0 8px 24px rgba(13, 71, 161, 0.12);
+    }
+
+    /* Company icon */
+    .company-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #eaf2ff;
+        color: #0d47a1;
+
+        font-size: 23px;
+        font-weight: 700;
+    }
+
+    /* Company */
+    .company-info h4 {
+        margin: 0 0 5px;
+        color: #172033;
+        font-size: 17px;
+        font-weight: 650;
+    }
+
+    .company-info span {
+        color: #7b8494;
+        font-size: 13px;
+    }
+
+    /* Position */
+    .position-info {
+        color: #374151;
+        font-size: 15px;
+    }
+
+    .position-label {
+        display: block;
+        color: #9ca3af;
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    /* Job type */
+    .job-type {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 7px 14px;
+
+        border-radius: 20px;
+
+        background: #e8f1ff;
+        color: #0d47a1;
+
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* Status */
+    .history-status {
+        text-align: right;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+
+        padding: 7px 12px;
+
+        border-radius: 20px;
+
+        background: #eef7f1;
+        color: #237a45;
+
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-dot {
+        width: 7px;
+        height: 7px;
+        background: #2e9b59;
+        border-radius: 50%;
+    }
+
+    /* Empty state */
+    .empty-history {
+        text-align: center;
+        background: #ffffff;
+
+        border: 1px solid #e5eaf2;
+        border-radius: 16px;
+
+        padding: 70px 20px;
+
+        box-shadow: 0 3px 15px rgba(13, 71, 161, 0.06);
+    }
+
+    .empty-icon {
+        width: 70px;
+        height: 70px;
+
+        margin: 0 auto 20px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 18px;
+
+        background: #eaf2ff;
+        font-size: 30px;
+    }
+
+    .empty-history h3 {
+        color: #172033;
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+
+    .empty-history p {
+        color: #7b8494;
+        font-size: 14px;
+    }
+
+
+    /* Mobile */
+    @media (max-width: 768px) {
+
+        .history-page {
+            margin: 30px auto;
+        }
+
+        .history-heading h2 {
+            font-size: 25px;
+        }
+
+        .history-item {
+            grid-template-columns: 50px 1fr;
+            gap: 15px;
+            padding: 18px;
+        }
+
+        .company-icon {
+            width: 45px;
+            height: 45px;
+        }
+
+        .position-info,
+        .job-type-wrapper,
+        .history-status {
+            grid-column: 2;
+        }
+
+        .history-status {
+            text-align: left;
+        }
+    }
+</style>
+
+
+<div class="history-page">
+
+    <!-- Heading -->
+
+    <div class="history-heading">
+
+        <h2>
+            Your Job History
+        </h2>
+
+        <p>
+            Companies and positions you've registered your interest in.
+        </p>
+
+    </div>
+
+
+    <% if (details.length > 0) { %>
+
+        <div class="history-list">
+
+            <% for (let detail of details) { %>
+
+                <div class="history-item">
+
+                    <!-- Company Icon -->
+
+                    <div class="company-icon">
+                        <%= detail.company.charAt(0).toUpperCase() %>
+                    </div>
+
+
+                    <!-- Company -->
+
+                    <div class="company-info">
+
+                        <h4>
+                            <%= detail.company %>
+                        </h4>
+
+                        <span>
+                            Company
+                        </span>
+
+                    </div>
+
+
+                    <!-- Position -->
+
+                    <div class="position-info">
+
+                        <span class="position-label">
+                            Position
+                        </span>
+
+                        <%= detail.position %>
+
+                    </div>
+
+
+                    <!-- Job Type -->
+
+                    <div class="job-type-wrapper">
+
+                        <span class="position-label">
+                            Job Type
+                        </span>
+
+                        <span class="job-type">
+                            <%= detail.jobtype %>
+                        </span>
+
+                    </div>
+
+
+                    <!-- Status -->
+
+                    <div class="history-status">
+
+                        <span class="status-badge">
+
+                            <span class="status-dot"></span>
+
+                            Monitoring
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+
+    <% } else { %>
+
+        <!-- Empty State -->
+
+        <div class="empty-history">
+
+            <div class="empty-icon">
+                📋
+            </div>
+
+            <h3>
+                No job history yet
+            </h3>
+
+            <p>
+                Start by adding a company you're interested in.
+            </p>
+
+        </div>
+
+    <% } %>
+
 </div>

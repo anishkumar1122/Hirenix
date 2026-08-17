@@ -8,7 +8,6 @@ const Registration = require("./models/registration");
 const ejs = require("ejs");
 const ejsMate = require("ejs-mate");
 const greenhouseService = require("./services/greenhouseServices.js");
-const joobleService = require("./services/jooble.js");
 const User = require("./models/user.js");
 const Greenhouse_Token_API = require("./models/greenhouse_token.js");
 
@@ -31,139 +30,26 @@ async function main() {
 }
 
 app.get("/", (req, res) =>{
-    let Jobs = [];
-   res.render("home.ejs", {Jobs});
+    let job = [];
+   res.render("home.ejs", {
+    jobs : job
+   });
 })
 
 app.post("/home", async(req, res) =>{
     try{
-        const {role, location = "India"} = req.body;
-
-        if(!role) {
-            return res.status(404).json({
-                message : "job role is required"
-            })
-        }
-
-        const Data = await joobleService.searchJobs(role, location);
-        console.log("Length", Data.totalCount);
-        // console.log("Total Count", Data.jobs);
-        res.render("home.ejs", {
-            Jobs : Data.jobs
-        })
-    } 
-    catch(error) {
-            res.status(505).json({
-                message : "failed to fetch jobs"
-            })
-    }
-})
-
-app.get("/users/registration", (req, res) =>{ //:id
-    res.render("registration");
-});
-
-// app.post("/users/registration", async(req, res) =>{ //:id
-//     // console.log(req.body);
-//     let {company, position, jobtype, experience} = req.body;
-//     let registration = new Registration({
-//         company,
-//         position,
-//         jobtype, 
-//         experience
-//     });
-//     await registration.save();
-
-//     let greenhouse_company_name = await Greenhouse_Token_API.find({});
-//     let boardTokens = greenhouse_company_name[0].company_boardToken;
+        const{position, company} = req.body;
     
-//     for(let boardToken of boardTokens) {
-//         if(company == boardToken) {
-//             try{
-//                 const jobs = await greenhouseService.getJobs(boardToken);
-//                 // console.log(jobs.comapany_name);
-//                 return res.status(200).render("jobs.ejs", {jobs});
-//             }
-//             catch(error) {
-//                 console.error(error.message);
-//                 return res.status(500).json({
-//                     success : false,
-//                     message : "company not matched"
-//                 })
-//             }
-//         }
-//     }
+        const greenhouse_company_name = 
+            await Greenhouse_Token_API.findOne({});
+        
 
-//     return res.redirect("/users/registration");
-// });
-
-// app.post("/users/registration", async (req, res) => {
-//     let { company, position, jobtype, experience } = req.body;
-
-//     let registration = new Registration({
-//         company,
-//         position,
-//         jobtype,
-//         experience
-//     });
-
-//     await registration.save();
-
-//     let greenhouse_company_name = await Greenhouse_Token_API.findOne({});
-//     let boardTokens = greenhouse_company_name.company_boardToken;
-
-//     for (let boardToken of boardTokens) {
-
-//         if (company.toLowerCase() === boardToken.toLowerCase()) {
-
-//             try {
-//                 const jobs = await greenhouseService.getJobs(boardToken);
-
-//                 // Filter jobs according to position
-//                 const matchedJobs = jobs.filter(job =>
-//                     job.title.toLowerCase().includes(position.toLowerCase())
-//                 );
-
-//                 return res.status(200).render("jobs.ejs", {
-//                     jobs: matchedJobs
-//                 });
-
-//             } catch (error) {
-
-//                 console.error(error.message);
-
-//                 return res.status(500).json({
-//                     success: false,
-//                     message: "Unable to fetch jobs"
-//                 });
-//             }
-//         }
-//     }
-
-//     return res.redirect("/users/registration");
-// });
+        let boardTokens =
+            greenhouse_company_name.company_boardToken;
 
 
-app.post("/users/registration", async (req, res) => {
 
-    let { company, position, jobtype, experience } = req.body;
-
-    let registration = new Registration({
-        company,
-        position,
-        jobtype,
-        experience
-    });
-
-    await registration.save();
-
-    let greenhouse_company_name =
-        await Greenhouse_Token_API.findOne({});
-
-    let boardTokens =
-        greenhouse_company_name.company_boardToken;
-
-    for (let boardToken of boardTokens) {
+        for (let boardToken of boardTokens) {
 
         if (company.toLowerCase() === boardToken.toLowerCase()) {
 
@@ -188,7 +74,7 @@ app.post("/users/registration", async (req, res) => {
                     );
                 });
 
-                return res.status(200).render("jobs.ejs", {
+                return res.status(200).render("home.ejs", {
                     jobs: matchedJobs
                 });
 
@@ -202,13 +88,92 @@ app.post("/users/registration", async (req, res) => {
                 });
             }
         }
+     }   
     }
+    catch(error) {
+        return res.status(404).json({
+            success : false,
+            message : "something wrong"
+        })
+    }
+
+    return res.redirect("/");
+})
+
+
+app.get("/users/registration", (req, res) =>{ //:id
+    res.render("registration");
+});
+
+app.post("/users/registration", async (req, res) => {
+
+    let { company, position, jobtype, experience } = req.body;
+
+    let registration = new Registration({
+        company,
+        position,
+        jobtype,
+        experience
+    });
+
+    await registration.save();
+
+    // let greenhouse_company_name =
+    //     await Greenhouse_Token_API.findOne({}); //{[]}
+
+    // let boardTokens =
+    //     greenhouse_company_name.company_boardToken; //[]
+
+    // for (let boardToken of boardTokens) {
+
+    //     if (company.toLowerCase() === boardToken.toLowerCase()) {
+
+    //         try {
+
+    //             const jobs =
+    //                 await greenhouseService.getJobs(boardToken);
+
+    //             const searchPosition =
+    //                 position.toLowerCase().trim();
+
+    //             const keywords =
+    //                 searchPosition.split(/\s+/);
+
+    //             const matchedJobs = jobs.filter(job => {
+
+    //                 const title =
+    //                     job.title.toLowerCase();
+
+    //                 return keywords.every(keyword =>
+    //                     title.includes(keyword)
+    //                 );
+    //             });
+
+    //             return res.status(200).render("jobs.ejs", {
+    //                 jobs: matchedJobs
+    //             });
+
+    //         } catch (error) {
+
+    //             console.error(error.message);
+
+    //             return res.status(500).json({
+    //                 success: false,
+    //                 message: "Unable to fetch jobs"
+    //             });
+    //         }
+    //     }
+    // }
 
     return res.redirect("/users/registration");
 });
 
-app.get("/users/applied", (req, res) =>{
-    res.render("applied.ejs");
+app.get("/users/applied", async (req, res) =>{
+    const next_company = await Registration.find({ });
+    console.log(next_company);
+    res.render("applied.ejs", {
+        details : next_company
+    });
 });
 
 //greenhouse api implementation
@@ -244,7 +209,8 @@ app.post("/login", async(req, res) =>{
 
     await userData.save();
     res.redirect("/");
-})
+});
+
 
 
 
